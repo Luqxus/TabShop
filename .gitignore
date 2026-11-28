@@ -4,6 +4,6 @@ broadcast/
 node_modules/
 dist/
 .env
-lib/
+/lib/
 .DS_Store
 *.log
