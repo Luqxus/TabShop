@@ -1,0 +1,88 @@
+/* Legacy "Console" styles, scoped so they never leak into the shadcn storefront. */
+.console {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #14171c;
+  --muted: #667085;
+  --line: #e3e6eb;
+  --accent: #e84142; /* Avalanche red */
+  --accent-text: #ffffff;
+  --ok: #067647;
+  --err: #b42318;
+  --busy: #175cd3;
+  color-scheme: light dark;
+  @media (prefers-color-scheme: dark) {
+    --bg: #0f1115;
+    --card: #181b21;
+    --text: #eceef2;
+    --muted: #98a2b3;
+    --line: #2a2f38;
+    --ok: #47cd89;
+    --err: #f97066;
+    --busy: #84caff;
+  }
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-radius: 16px;
+  padding: 8px 0 24px;
+
+.app { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+h2 { margin: 0 0 4px; font-size: 16px; }
+.sub, .muted { color: var(--muted); margin: 0; font-size: 13px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; display: grid; gap: 10px; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+input, select, textarea {
+  width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--text); font: inherit;
+}
+textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row input { flex: 1; min-width: 90px; }
+.row select { flex: 2; }
+.narrow { max-width: 110px; flex: 0 0 110px !important; }
+.unit { color: var(--muted); font-size: 13px; white-space: nowrap; }
+button {
+  background: var(--accent); color: var(--accent-text); border: 0; border-radius: 8px;
+  padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer;
+}
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+button.link { background: none; color: var(--muted); padding: 2px 6px; font-weight: 500; text-decoration: underline; }
+button.link.danger { color: var(--err); }
+.pill { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-family: ui-monospace, monospace; font-size: 13px; }
+.tabs { display: flex; gap: 4px; margin-bottom: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
+.tabs button { flex: 1; background: transparent; color: var(--muted); }
+.tabs button.active { background: var(--accent); color: var(--accent-text); }
+.note { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 14px; border: 1px solid; word-break: break-word; }
+.note.ok { color: var(--ok); border-color: var(--ok); }
+.note.err { color: var(--err); border-color: var(--err); }
+.note.busy { color: var(--busy); border-color: var(--busy); }
+.err { color: var(--err); margin: 0; font-size: 13px; }
+.ok { color: var(--ok); margin: 0; font-size: 13px; }
+.hint { color: var(--muted); font-size: 13px; }
+.tabcard { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.tabcard .big { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.tabcard.s4 { border-color: var(--err); }
+.badge { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 6px; color: var(--muted); }
+.summary { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13px; display: grid; gap: 2px; }
+.bundle { display: grid; gap: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 500; }
+th, td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+td.actions { text-align: right; white-space: nowrap; }
+@media (max-width: 480px) { .app { padding: 16px 12px 48px; } }
+
+
+  /* Radix tab triggers should not inherit the generic red button style. */
+  [role="tablist"] {
+    display: inline-flex; gap: 4px; padding: 4px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 10px;
+  }
+  [role="tablist"] button { background: transparent; color: var(--muted); }
+  [role="tablist"] button[data-state="active"] { background: var(--accent); color: var(--accent-text); }
+}

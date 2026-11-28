@@ -1,0 +1,7 @@
+{
+  "name": "tabproof-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": { "demo": "node demo.js" },
+  "dependencies": { "viem": "2.21.0" }
+}

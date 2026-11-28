@@ -1,0 +1,16 @@
+{
+  "name": "tabproof",
+  "private": true,
+  "type": "module",
+  "description": "Bonded instant payments on Avalanche Fuji",
+  "scripts": {
+    "all": "node run.mjs all",
+    "setup": "node run.mjs setup",
+    "test": "node run.mjs test",
+    "deploy": "node run.mjs deploy",
+    "demo": "node run.mjs demo",
+    "frontend": "node run.mjs frontend",
+    "start": "node run.mjs all"
+  },
+  "engines": { "node": ">=20.12" }
+}
