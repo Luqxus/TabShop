@@ -1,0 +1,5 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": { "buildCommand": "pnpm run build:deploy" },
+  "deploy": { "startCommand": "pnpm start", "healthcheckPath": "/" }
+}
