@@ -1,4 +1,4 @@
-import { createPublicClient, createWalletClient, custom, http, defineChain } from "viem";
+import { createPublicClient, createWalletClient, custom, fallback, http, defineChain } from "viem";
 import abi from "./abi.json";
 
 export { abi };
@@ -7,7 +7,14 @@ export const fuji = defineChain({
   id: 43113,
   name: "Avalanche Fuji",
   nativeCurrency: { name: "AVAX", symbol: "AVAX", decimals: 18 },
-  rpcUrls: { default: { http: ["https://api.avax-test.network/ext/bc/C/rpc"] } },
+  rpcUrls: {
+    default: {
+      http: [
+        "https://avalanche-fuji-c-chain-rpc.publicnode.com",
+        "https://api.avax-test.network/ext/bc/C/rpc",
+      ],
+    },
+  },
   blockExplorers: { default: { name: "Snowtrace", url: "https://testnet.snowtrace.io" } },
 });
 
@@ -22,7 +29,10 @@ export const local = defineChain({
 export const chain = import.meta.env.VITE_LOCAL ? local : fuji;
 export const symbol = chain.nativeCurrency.symbol;
 
-export const publicClient = createPublicClient({ chain, transport: http() });
+export const publicClient = createPublicClient({
+  chain,
+  transport: fallback(chain.rpcUrls.default.http.map((u) => http(u, { retryCount: 1 }))),
+});
 
 export function walletClient() {
   if (!window.ethereum) throw new Error("No wallet found. Install MetaMask or another EVM wallet.");
