@@ -212,7 +212,16 @@ export default function App() {
     });
     const gas = await publicClient.estimateContractGas({ address: contract, abi, functionName, args, value, account });
     progress("Confirm in your wallet…");
-    const hash = await wc.writeContract({ ...request, account, gas: (gas * 12n) / 10n });
+    // Also pass nonce and fees, taken from our own RPC. Otherwise the wallet fetches them from
+    // its built-in (often rate-limited) public RPC and fails with "Unable to calculate nonce".
+    const [nonce, fees] = await Promise.all([
+      publicClient.getTransactionCount({ address: account, blockTag: "pending" }),
+      publicClient.estimateFeesPerGas(),
+    ]);
+    const hash = await wc.writeContract({
+      ...request, account, nonce, gas: (gas * 12n) / 10n,
+      maxFeePerGas: fees.maxFeePerGas, maxPriorityFeePerGas: fees.maxPriorityFeePerGas,
+    });
     lastTx.current = hash;
     progress("Waiting for confirmation…", hash);
     const receipt = await publicClient.waitForTransactionReceipt({ hash });
