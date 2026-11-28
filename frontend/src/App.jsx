@@ -19,6 +19,7 @@ import Landing from "./shop/Landing.jsx";
 import Cart, { useTabBudget } from "./shop/Cart.jsx";
 import Orders from "./shop/Orders.jsx";
 import Suppliers from "./shop/Suppliers.jsx";
+import WalletPicker from "@/shop/WalletPicker";
 import TabDialog from "./shop/TabDialog.jsx";
 import { ContractInfo, Supplier, Trader, Watchtower } from "./Console.jsx";
 import "./console.css";
@@ -58,6 +59,7 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }, []);
   const [account, setAccount] = useState(null);
+  const [walletPickerOpen, setWalletPickerOpen] = useState(false);
   const [contract, setContract] = useState(
     () => (link && isAddress(link.contract) ? link.contract : import.meta.env.VITE_CONTRACT || load("tp.contract", "")),
   );
@@ -105,6 +107,11 @@ export default function App() {
   }
 
   async function connect() {
+    // No injected wallet (typical on a phone browser): offer to open a wallet app instead.
+    if (!window.ethereum) {
+      setWalletPickerOpen(true);
+      return;
+    }
     try {
       const wc = walletClient();
       const [addr] = await wc.requestAddresses();
@@ -356,6 +363,7 @@ export default function App() {
         }}
         onPaid={() => go("orders")}
       />
+      <WalletPicker open={walletPickerOpen} onOpenChange={setWalletPickerOpen} />
       <TabDialog open={tabOpen} onOpenChange={setTabOpen} ctx={ctx} onConnect={connect} />
 
       <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
